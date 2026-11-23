@@ -1,0 +1,21 @@
+# Gradle / Kotlin
+.gradle/
+.kotlin/
+build/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Lokalna konfiguracja (ścieżka do SDK - inna na każdym komputerze!)
+local.properties
+
+# Android Studio / IntelliJ (ustawienia osobiste)
+.idea/
+*.iml
+
+# Inne
+.DS_Store
+/captures
+.externalNativeBuild
+.cxx
+*.apk
+*.aab
