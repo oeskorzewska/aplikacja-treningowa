@@ -45,4 +45,16 @@ interface WorkoutDao {
         ORDER BY setNumber
     """)
     suspend fun getLastSessionLogs(planId: Long, exerciseName: String): List<SetLogEntity>
+
+    @Query("SELECT * FROM training_goals ORDER BY id DESC")
+    fun getAllGoals(): Flow<List<TrainingGoalEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertGoal(goal: TrainingGoalEntity)
+
+    @Update
+    suspend fun updateGoal(goal: TrainingGoalEntity)
+
+    @Delete
+    suspend fun deleteGoal(goal: TrainingGoalEntity)
 }

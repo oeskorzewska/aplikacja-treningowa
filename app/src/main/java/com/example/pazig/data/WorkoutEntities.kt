@@ -45,3 +45,14 @@ data class SetLogEntity(
     val reps: Int,
     val difficulty: Int // 1 (łatwo) - 5 (bardzo ciężko)
 )
+
+@Entity(tableName = "training_goals")
+data class TrainingGoalEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val title: String,
+    val startDate: String,
+    val targetWeeks: Int?, // null = bez ustalonego czasu
+    val status: String = "IN_PROGRESS",
+    val completedInWeeks: Int? = null,
+    val note: String = ""
+)

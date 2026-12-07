@@ -4,12 +4,13 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.pazig.data.*
+import com.example.pazig.ui.screens.GoalStatus
 import com.example.pazig.ui.screens.TrainingDay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.flow.Flow
 
 // zapisuje dane do bazy z screena (pol tekstowych w formularzu)
 class WorkoutViewModel(application: Application) : AndroidViewModel(application) {
@@ -41,6 +42,7 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
             onSaved()
         }
     }
+
     fun getPlanDetails(planId: Long): Flow<WorkoutPlanWithDetails?> {
         return dao.getPlanWithDetails(planId)
     }
@@ -93,5 +95,52 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
 
     suspend fun getLastSessionLogs(planId: Long, exerciseName: String): List<SetLogEntity> {
         return dao.getLastSessionLogs(planId, exerciseName)
+    }
+
+    // --- Cele treningowe ---
+    val goals: StateFlow<List<TrainingGoalEntity>> = dao.getAllGoals()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    fun addGoal(title: String, targetWeeks: Int?, startDate: String, note: String = "") {
+        viewModelScope.launch {
+            dao.insertGoal(
+                TrainingGoalEntity(
+                    title = title.trim(),
+                    startDate = startDate,
+                    targetWeeks = targetWeeks,
+                    status = GoalStatus.IN_PROGRESS.name,
+                    note = note.trim()
+                )
+            )
+        }
+    }
+
+    fun markGoalCompleted(goal: TrainingGoalEntity) {
+        viewModelScope.launch {
+            dao.updateGoal(goal.copy(status = GoalStatus.COMPLETED_ON_TIME.name))
+        }
+    }
+
+    fun markGoalNotCompletedInTime(goal: TrainingGoalEntity) {
+        viewModelScope.launch {
+            dao.updateGoal(goal.copy(status = GoalStatus.FAILED_DEADLINE.name))
+        }
+    }
+
+    fun markGoalCompletedLater(goal: TrainingGoalEntity, actualWeeks: Int?) {
+        viewModelScope.launch {
+            dao.updateGoal(
+                goal.copy(
+                    status = GoalStatus.COMPLETED_AFTER_EXTENSION.name,
+                    completedInWeeks = actualWeeks
+                )
+            )
+        }
+    }
+
+    fun deleteGoal(goal: TrainingGoalEntity) {
+        viewModelScope.launch {
+            dao.deleteGoal(goal)
+        }
     }
 }

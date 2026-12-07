@@ -54,7 +54,8 @@ fun AppNavigator(viewModel: WorkoutViewModel) {
                 plateCalculatorWeight = null
                 currentScreen = "calc_plates"
             },
-            onNavigateToSeeProgress = { currentScreen = "see_progress" }
+            onNavigateToSeeProgress = { currentScreen = "see_progress" },
+            onNavigateToGoals = { currentScreen = "goals" }
         )
         "add_plan" -> AddWorkoutPlanScreen(
             viewModel = viewModel,
@@ -109,6 +110,10 @@ fun AppNavigator(viewModel: WorkoutViewModel) {
             initialWeight = plateCalculatorWeight
         )
         "see_progress" -> SeeProgress(
+            onBack = { currentScreen = "menu" }
+        )
+        "goals" -> GoalsScreen(
+            viewModel = viewModel,
             onBack = { currentScreen = "menu" }
         )
     }

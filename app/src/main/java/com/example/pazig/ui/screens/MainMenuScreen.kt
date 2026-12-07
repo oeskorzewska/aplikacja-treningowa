@@ -24,6 +24,7 @@ fun MainMenuScreen(
     onNavigateToCalcMaxRep: () -> Unit,
     onNavigateToSeeProgress: () -> Unit,
     onNavigateToCalcPlates: () -> Unit,
+    onNavigateToGoals: () -> Unit,
 ) {
     Column(
         modifier = Modifier
@@ -55,6 +56,7 @@ fun MainMenuScreen(
         ) {
             Text("Wykonaj ćwiczenia")
         }
+
         Spacer(modifier = Modifier.height(16.dp))
 
         Button(
@@ -80,6 +82,15 @@ fun MainMenuScreen(
             modifier = Modifier.fillMaxWidth().height(56.dp)
         ) {
             Text("Zobacz progres")
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Button(
+            onClick = onNavigateToGoals,
+            modifier = Modifier.fillMaxWidth().height(56.dp)
+        ) {
+            Text("Cele treningowe")
         }
     }
 }
