@@ -33,6 +33,7 @@ fun AppNavigator(viewModel: WorkoutViewModel) {
     var currentScreen by remember { mutableStateOf("menu") }
     var selectedPlanId by remember { mutableStateOf<Long?>(null) }
     var editingPlanId by remember { mutableStateOf<Long?>(null) }
+    var plateCalculatorWeight by remember { mutableStateOf<Double?>(null) }
 
     if (currentScreen != "menu") {
         BackHandler {
@@ -49,6 +50,10 @@ fun AppNavigator(viewModel: WorkoutViewModel) {
             onNavigateToAddPlan = { currentScreen = "add_plan" },
             onNavigateToDoEx = { currentScreen = "do_ex" },
             onNavigateToCalcMaxRep = { currentScreen = "calc_rep" },
+            onNavigateToCalcPlates = {
+                plateCalculatorWeight = null
+                currentScreen = "calc_plates"
+            },
             onNavigateToSeeProgress = { currentScreen = "see_progress" }
         )
         "add_plan" -> AddWorkoutPlanScreen(
@@ -93,7 +98,15 @@ fun AppNavigator(viewModel: WorkoutViewModel) {
             onBack = { currentScreen = "menu" }
         )
         "calc_rep" -> CalcMaxRep(
-            onBack = { currentScreen = "menu" }
+            onBack = { currentScreen = "menu" },
+            onOpenPlatesWithWeight = { weight ->
+                plateCalculatorWeight = weight
+                currentScreen = "calc_plates"
+            }
+        )
+        "calc_plates" -> CalcPlates(
+            onBack = { currentScreen = "menu" },
+            initialWeight = plateCalculatorWeight
         )
         "see_progress" -> SeeProgress(
             onBack = { currentScreen = "menu" }

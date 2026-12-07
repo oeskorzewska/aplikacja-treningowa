@@ -23,6 +23,7 @@ fun MainMenuScreen(
     onNavigateToDoEx: () -> Unit,
     onNavigateToCalcMaxRep: () -> Unit,
     onNavigateToSeeProgress: () -> Unit,
+    onNavigateToCalcPlates: () -> Unit,
 ) {
     Column(
         modifier = Modifier
@@ -60,7 +61,16 @@ fun MainMenuScreen(
             onClick = onNavigateToCalcMaxRep,
             modifier = Modifier.fillMaxWidth().height(56.dp)
         ) {
-            Text("Policz maksymalny cięzar")
+            Text("Policz maksymalny ciężar")
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Button(
+            onClick = onNavigateToCalcPlates,
+            modifier = Modifier.fillMaxWidth().height(56.dp)
+        ) {
+            Text("Kalkulator talerzy")
         }
 
         Spacer(modifier = Modifier.height(16.dp))
