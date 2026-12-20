@@ -18,7 +18,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.pazig.data.DayWithExercises
 import com.example.pazig.data.SetLogEntity
-import com.example.pazig.ui.components.Stopwatch
+import com.example.pazig.ui.components.WorkoutTimers
 import com.example.pazig.viewmodel.WorkoutViewModel
 
 // Wpisane przez użytkownika dane jednej serii
@@ -179,7 +179,7 @@ private fun WorkoutSession(
             fontWeight = FontWeight.Bold
         )
         Spacer(modifier = Modifier.height(8.dp))
-        Stopwatch()
+        WorkoutTimers()
         Spacer(modifier = Modifier.height(8.dp))
 
         if (day == null) {
