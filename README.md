@@ -13,10 +13,10 @@ Aplikacja na Androida do używania na siłowni: plany treningowe, realizacja ćw
 zależności biblioteczne są w `app/build.gradle.kts` i `gradle/libs.versions.toml` i pobierają się **automatycznie** przy pierwszej synchronizacji Gradle.
 Na komputerze trzeba mieć:
 
-1. **Android Studio** w wersji obsługującej AGP 9.4 (najnowsza stabilna – Panda lub nowsza).
-2. **Android SDK Platform 37** (Android Studio: *Settings → Languages & Frameworks → Android SDK*).
-3. **JDK 17 lub nowszy** – domyślnie dołączony do Android Studio (*Gradle JDK = jbr*), nic nie instalujesz osobno.
-4. **Telefon z Androidem 7.0+ (API 24)** z włączonym debugowaniem USB albo emulator (*Device Manager*).
+1. **Android Studio** w wersji obsługującej AGP 9.4;
+2. **Android SDK Platform 37** (Android Studio: *Settings → Languages & Frameworks → Android SDK*);
+3. **JDK 17 lub nowszy** – domyślnie dołączony do Android Studio;
+4. **Telefon z Androidem 7.0+ (API 24)** z włączonym debugowaniem USB albo emulator (*Device Manager*);
 5. Dostęp do internetu przy pierwszym buildzie.
 
 ## Struktura
