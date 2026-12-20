@@ -9,6 +9,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.pazig.ui.components.ExercisePickerDialog
 import com.example.pazig.viewmodel.WorkoutViewModel
 
 @Composable
@@ -23,6 +24,8 @@ fun AddWorkoutPlanScreen(
     var numberOfDaysText by remember { mutableStateOf("") }
     var trainingDays by remember { mutableStateOf(listOf<TrainingDay>()) }
     var isDataLoaded by remember { mutableStateOf(false) }
+    // (indeks dnia, indeks ćwiczenia), dla którego otwarte jest okno wyboru z biblioteki
+    var pickerTarget by remember { mutableStateOf<Pair<Int, Int>?>(null) }
 
     // Jeśli przekazano planId, wczytujemy istniejące dane z bazy do formularza
     if (planId != null && !isDataLoaded) {
@@ -149,7 +152,9 @@ fun AddWorkoutPlanScreen(
                                 modifier = Modifier.fillMaxWidth()
                             )
 
-                            Spacer(modifier = Modifier.height(4.dp))
+                            TextButton(onClick = { pickerTarget = dayIndex to exIndex }) {
+                                Text("Wybierz z biblioteki ćwiczeń")
+                            }
 
                             exercise.sets.forEachIndexed { setIndex, workoutSet ->
                                 OutlinedTextField(
@@ -238,5 +243,22 @@ fun AddWorkoutPlanScreen(
                 Text(if (planId == null) "Wróć do menu" else "Anuluj")
             }
         }
+    }
+
+    pickerTarget?.let { (dIdx, eIdx) ->
+        ExercisePickerDialog(
+            onDismiss = { pickerTarget = null },
+            onSelect = { chosen ->
+                val day = trainingDays.getOrNull(dIdx)
+                if (day != null && eIdx in day.exercises.indices) {
+                    val updatedExs = day.exercises.toMutableList()
+                    updatedExs[eIdx] = updatedExs[eIdx].copy(name = chosen)
+                    val updatedDays = trainingDays.toMutableList()
+                    updatedDays[dIdx] = day.copy(exercises = updatedExs)
+                    trainingDays = updatedDays
+                }
+                pickerTarget = null
+            }
+        )
     }
 }

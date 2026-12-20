@@ -43,6 +43,16 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
+    // Usuwa cały plan wraz z dniami, ćwiczeniami i seriami (historia treningów w progresie zostaje)
+    fun deletePlan(planId: Long) {
+        viewModelScope.launch {
+            dao.deleteSetsForPlan(planId)
+            dao.deleteExercisesForPlan(planId)
+            dao.deleteDaysForPlan(planId)
+            dao.deletePlanById(planId)
+        }
+    }
+
     fun getPlanDetails(planId: Long): Flow<WorkoutPlanWithDetails?> {
         return dao.getPlanWithDetails(planId)
     }
@@ -58,7 +68,9 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
             // 1. Aktualizujemy nazwę i czas trwania planu
             dao.updatePlanInfo(planId, newName, newDuration)
 
-            // 2. Usuwamy stare dni tego planu (zależne ćwiczenia i serie też powinny zostać wyczyszczone)
+            // 2. Usuwamy starą strukturę planu: serie, ćwiczenia i dni
+            dao.deleteSetsForPlan(planId)
+            dao.deleteExercisesForPlan(planId)
             dao.deleteDaysForPlan(planId)
 
             // 3. Wstawiamy nową strukturę dni, ćwiczeń i serii (dokładnie tak jak przy tworzeniu!)
@@ -96,6 +108,10 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
     suspend fun getLastSessionLogs(planId: Long, exerciseName: String): List<SetLogEntity> {
         return dao.getLastSessionLogs(planId, exerciseName)
     }
+
+    // Historia wszystkich serii - na jej podstawie liczymy progres i rekordy życiowe
+    val allSetLogs: StateFlow<List<SetLogEntity>> = dao.getAllSetLogs()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     // --- Cele treningowe ---
     val goals: StateFlow<List<TrainingGoalEntity>> = dao.getAllGoals()

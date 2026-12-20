@@ -31,6 +31,16 @@ interface WorkoutDao {
     @Query("DELETE FROM training_days WHERE planId = :planId")
     suspend fun deleteDaysForPlan(planId: Long)
 
+    // Sprzątanie powiązanych danych planu (serie -> ćwiczenia -> dni), żeby nie zostawały osierocone rekordy
+    @Query("DELETE FROM workout_sets WHERE exerciseId IN (SELECT e.id FROM exercises e INNER JOIN training_days d ON e.dayId = d.id WHERE d.planId = :planId)")
+    suspend fun deleteSetsForPlan(planId: Long)
+
+    @Query("DELETE FROM exercises WHERE dayId IN (SELECT id FROM training_days WHERE planId = :planId)")
+    suspend fun deleteExercisesForPlan(planId: Long)
+
+    @Query("DELETE FROM workout_plans WHERE id = :planId")
+    suspend fun deletePlanById(planId: Long)
+
     @Insert
     suspend fun insertSetLogs(logs: List<SetLogEntity>)
 
@@ -45,6 +55,10 @@ interface WorkoutDao {
         ORDER BY setNumber
     """)
     suspend fun getLastSessionLogs(planId: Long, exerciseName: String): List<SetLogEntity>
+
+    // Wszystkie zapisane serie (do ekranu progresu i rekordów)
+    @Query("SELECT * FROM set_logs ORDER BY sessionTimestamp, setNumber")
+    fun getAllSetLogs(): Flow<List<SetLogEntity>>
 
     @Query("SELECT * FROM training_goals ORDER BY id DESC")
     fun getAllGoals(): Flow<List<TrainingGoalEntity>>
