@@ -1,58 +1,50 @@
 package com.example.pazig.ui.theme
 
-import android.app.Activity
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+// Jedna, wspólna kolorystyka dla wszystkich ekranów (bez kolorów dynamicznych z systemu,
+// żeby aplikacja wyglądała tak samo na każdym telefonie).
+private val PazigColorScheme = lightColorScheme(
+    primary = PinkPrimary,
+    onPrimary = PinkOnPrimary,
+    primaryContainer = PinkPrimaryContainer,
+    onPrimaryContainer = PinkOnPrimaryContainer,
+    secondary = RoseSecondary,
+    onSecondary = PinkOnPrimary,
+    secondaryContainer = RoseSecondaryContainer,
+    onSecondaryContainer = RoseOnSecondaryContainer,
+    background = ScreenBackground,
+    onBackground = TextDark,
+    surface = ScreenBackground,
+    onSurface = TextDark,
+    surfaceVariant = CardColor,
+    onSurfaceVariant = TextMuted,
+    surfaceContainerLowest = ScreenBackground,
+    surfaceContainerLow = CardColorLow,
+    surfaceContainer = CardColor,
+    surfaceContainerHigh = CardColor,
+    surfaceContainerHighest = CardColor, // domyślny kolor kart (Card)
+    outline = OutlineRose,
+    outlineVariant = OutlineRoseVariant
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+private val PazigShapes = Shapes(
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(24.dp)
 )
 
 @Composable
-fun PazigTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
-    content: @Composable () -> Unit
-) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
+fun PazigTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = PazigColorScheme,
         typography = Typography,
+        shapes = PazigShapes,
         content = content
     )
 }

@@ -11,6 +11,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.ui.graphics.Color
 import com.example.pazig.ui.screens.*
 import androidx.activity.viewModels
+import com.example.pazig.ui.theme.PazigTheme
 import com.example.pazig.viewmodel.WorkoutViewModel
 
 class MainActivity : ComponentActivity() {
@@ -19,9 +20,12 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme(colorScheme = lightColorScheme(primary = Color(0xFFFF69B4))) {
+            PazigTheme {
                 Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    AppNavigator(viewModel)
+                    // safeDrawingPadding: treść nie wchodzi pod pasek statusu, nawigację i klawiaturę
+                    Box(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
+                        AppNavigator(viewModel)
+                    }
                 }
             }
         }

@@ -16,6 +16,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -174,13 +175,13 @@ fun CalcPlates(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        OutlinedButton(
+        Button(
             onClick = onBack,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(56.dp)
         ) {
-            Text("Powrót")
+            Text("Wróć do menu")
         }
     }
 }

@@ -145,13 +145,13 @@ fun CalcMaxRep(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        OutlinedButton(
+        Button(
             onClick = onBack,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(56.dp)
         ) {
-            Text("Powrót")
+            Text("Wróć do menu")
         }
     }
 }
